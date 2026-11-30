@@ -1,0 +1,12 @@
+# MySQL profile. Pehle DB bana lo:  CREATE DATABASE pocketpay;
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/pocketpay?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: false

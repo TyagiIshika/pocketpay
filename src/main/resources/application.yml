@@ -1,0 +1,38 @@
+# Default profile: H2 in-memory DB, taaki bina kisi setup ke project chal jaye.
+# MySQL pe chalana ho to: mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pocketpay
+  datasource:
+    url: jdbc:h2:mem:pocketpay;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+pocketpay:
+  jwt:
+    # Local dev ke liye hi hai ye secret. Prod me env variable se aana chahiye.
+    secret: ${JWT_SECRET:cG9ja2V0cGF5LWxvY2FsLWRldi1zZWNyZXQta2V5LWF0LWxlYXN0LTMyLWJ5dGVz}
+    expiry-minutes: 60
+  gateway:
+    # Mock payment gateway aur hamare webhook ke beech shared secret (HMAC ke liye)
+    webhook-secret: ${GATEWAY_WEBHOOK_SECRET:local-webhook-secret}
+  rate-limit:
+    # Ek user ek minute me max kitne transfer request bhej sakta hai
+    transfers-per-minute: 10
+  defaults:
+    # Naye teen account ki default daily limit (rupees me)
+    teen-daily-limit: 2000
